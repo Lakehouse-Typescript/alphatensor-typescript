@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "paths": {
+      "alphatensor-typescript": ["./src/index.ts"],
+      "alphatensor-typescript/catalog": ["./src/catalog.ts"]
+    }
+  },
+  "include": ["src", "examples/*.ts"]
+}

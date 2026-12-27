@@ -1,0 +1,61 @@
+{
+  "name": "alphatensor-typescript",
+  "version": "0.1.0",
+  "description": "Discover, train, verify and run bilinear matrix multiplication algorithms in TypeScript.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "alphatensor-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "examples",
+    "LICENSE",
+    "NOTICE",
+    "reference/README.md"
+  ],
+  "keywords": [
+    "alphatensor",
+    "matrix-multiplication",
+    "tensor-decomposition",
+    "reinforcement-learning",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.examples.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build && node examples/discover.mjs",
+    "demo:train": "npm run build && node examples/train.mjs",
+    "reference": "npm run build && node reference/catalog.mjs",
+    "prepack": "npm run build",
+    "format": "prettier --write src test examples reference/*.mjs package.json tsconfig*.json",
+    "reference:package": "node reference/package.mjs"
+  },
+  "dependencies": {
+    "pytorch-typescript": ">=0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  }
+}
