@@ -46,9 +46,10 @@ For dimensions `[m, n, p]`, the inputs have shapes m×n and n×p. The result is 
 
 Use `"standard"` for ordinary arithmetic or `"f2"` for arithmetic modulo two. Standard products use JavaScript numbers. Verification checks the exact binary rational value of each coefficient, using integer scaling and a BigInt fallback. The report gives the factor count, the number of mismatched entries and the first mismatch when present. A verified count gives an upper bound on tensor rank.
 
-Pass nested arrays, typed rows, or a two-dimensional object with `shape`
-and `get(row, column)`. NumPy views and PyTorch tensors can go straight
-into the same compiled function. The result is an array of rows.
+`multiply` and the function returned by `compile` accept `MatrixInput` values.
+Pass nested arrays, typed rows, or a `MatrixView` with `shape: [rows, columns]`
+and `get(row, column)`. Coordinate reads preserve the order of transposed
+NumPy views and PyTorch tensors. The result is an array of rows.
 
 ## Reuse a block algorithm
 
