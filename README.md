@@ -2,9 +2,13 @@
 
 Find, verify and run matrix multiplication algorithms in TypeScript. This independent implementation of [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) combines a trainable transformer, Monte Carlo tree search and an exact verifier.
 
-## Try it locally
+Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
-Use Node.js 20+ in a checkout.
+<a id="try-it-locally"></a>
+
+## Quick start
+
+Run these commands from the repository root.
 
 ```sh
 npm ci
