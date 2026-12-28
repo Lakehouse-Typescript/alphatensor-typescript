@@ -52,7 +52,10 @@ function flatten(
 
 function dot(v: [number, number][], x: Float64Array) {
   let sum = 0;
-  for (const [i, a] of v) sum += x[i] * a;
+  for (let i = 0; i < v.length; i++) {
+    const term = v[i];
+    sum += x[term[0]] * term[1];
+  }
   return sum;
 }
 
@@ -62,18 +65,26 @@ export function compile(algorithm: Algorithm) {
     throw new Error("Invalid matrix multiplication identity");
   const [m, n, p] = algorithm.shape;
   const binary = algorithm.field === "f2";
-  const forms = algorithm.factors.map((f) => f.map(sparse));
+  // The third factor addresses the transpose of the product. Resolve each
+  // destination once while taking a snapshot of the nonzero coefficients.
+  const forms = algorithm.factors.map(([u, v, w]) => ({
+    u: sparse(u),
+    v: sparse(v),
+    targets: sparse(w).map(([idx, weight]) => ({
+      row: idx % m,
+      col: Math.floor(idx / m),
+      weight,
+    })),
+  }));
   return (left: MatrixInput, right: MatrixInput): number[][] => {
     const a = flatten(left, m, n, binary),
       b = flatten(right, n, p, binary);
     const result = Array.from({ length: m }, () => Array<number>(p).fill(0));
-    for (const [u, v, w] of forms) {
+    for (const { u, v, targets } of forms) {
       const product = dot(u, a) * dot(v, b);
-      for (const [idx, weight] of w) {
-        const row = result[idx % m],
-          col = Math.floor(idx / m);
-        row[col] += weight * product;
-        if (binary) row[col] &= 1;
+      for (const { row, col, weight } of targets) {
+        result[row][col] += weight * product;
+        if (binary) result[row][col] &= 1;
       }
     }
     return result;

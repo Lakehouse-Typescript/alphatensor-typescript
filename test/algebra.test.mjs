@@ -69,6 +69,28 @@ test("compiled products accept strided matrix views and typed rows", () => {
   );
 });
 
+test("compiled rectangular factors keep their weights across repeated products", () => {
+  const algorithm = loadAlgorithm([3, 4, 5]);
+  const product = compile(algorithm);
+  for (const factor of algorithm.factors)
+    for (const vector of factor) vector.fill(0);
+  const a = [
+    [1, -1, 2, 0],
+    [3, 4, 5, 6],
+    [-1, 1, 0, 0],
+  ];
+  const b = Array.from({ length: 4 }, (_, j) =>
+    Array.from({ length: 5 }, (_, k) => 5 * j + k),
+  );
+  for (const shift of [0, 2]) {
+    b[0][0] = shift;
+    const expected = a.map((row) =>
+      b[0].map((_, k) => row.reduce((s, x, j) => s + x * b[j][k], 0)),
+    );
+    assert.deepEqual(product(a, b), expected);
+  }
+});
+
 test("verification identifies an omitted monomial and a spurious cross-term", () => {
   const a = schoolbook([2, 2, 2]);
   a.factors.pop();
