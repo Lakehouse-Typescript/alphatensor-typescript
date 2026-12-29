@@ -1,6 +1,6 @@
-# AlphaTensor TypeScript — Matrix multiplication algorithms
+# AlphaTensor TypeScript
 
-Find, verify and run matrix multiplication algorithms in TypeScript. This independent implementation of [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) combines a trainable transformer, Monte Carlo tree search and an exact verifier.
+Search for matrix multiplication algorithms and check the result exactly, starting with a 2×2 example that uses seven multiplications. This independent TypeScript implementation of [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) combines a trainable transformer, Monte Carlo tree search and an exact verifier.
 
 Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
@@ -8,16 +8,16 @@ Node.js 20+ · [Quick start](#quick-start) · [Features](https://github.com/Lake
 
 ## Quick start
 
-Run these commands from the repository root.
+Run the [discovery example](examples/discover.mjs) from the repository root.
 
 ```sh
 npm ci
 npm run demo
 ```
 
-The [discovery example](examples/discover.mjs) finds a seven-product algorithm for 2×2 matrices. It also checks the published 47-product identity for 4×4 binary matrices.
+For the 2×2 case, `rank: 7` counts the products and `valid: true` confirms the identity. The demo also verifies the published 47-product algorithm for 4×4 matrices over the binary field.
 
-To try the multiplication yourself, save this as `multiply.mjs` in the built checkout and run `node multiply.mjs`.
+After the demo, save this as `multiply.mjs` in the same directory. Run `node multiply.mjs` to try the algorithm on two matrices.
 
 ```ts
 import { compile, discover, verify } from "alphatensor-typescript";

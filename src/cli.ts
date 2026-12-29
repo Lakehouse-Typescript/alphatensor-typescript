@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { listAlgorithms, loadAlgorithm } from "./catalog.js";
@@ -16,7 +17,9 @@ import {
 } from "./index.js";
 import { checkField, checkShape, integer } from "./tensor.js";
 
-const help = `alphatensor-ts — matrix multiplication search, training and verification
+const help = `alphatensor-ts: matrix multiplication search, training and verification
+
+Usage: alphatensor-ts <command> [arguments] [options]
 
   list [--field standard|f2]
   export SHAPE [--field standard|f2] [--out algorithm.json]
@@ -31,7 +34,13 @@ standard. Search and train accept --field, --seed, --model, --samples and
 tensors and tries to lift signs for standard arithmetic. Training accepts
 --rank as the move limit and --basis to randomize the game basis.
 Use - for a JSON input on stdin. Results are JSON. Exit 1 means a failed
-verification or unfinished search. Exit 2 means an input or runtime error.`;
+verification or unfinished search. Exit 2 means an input or runtime error.
+
+  -h, --help  Show this help
+  --version   Print the package version
+
+Example:
+  alphatensor-ts list --field f2`;
 
 function dimensions(text: string): Shape {
   if (!/^\d+(?:x\d+x\d+)?$/.test(text))
@@ -65,6 +74,11 @@ function emitAlgorithm(algorithm: Algorithm, path?: string) {
 }
 
 function main(args: string[]) {
+  if (args.length === 1 && args[0] === "--version") {
+    const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
+    console.log(version);
+    return;
+  }
   const [command, ...rest] = args;
   if (
     !command ||
@@ -108,7 +122,7 @@ function main(args: string[]) {
     ],
   };
   if (!Object.hasOwn(allowed, command))
-    throw new Error("Unknown command. Run alphatensor-ts --help");
+    throw new Error(`Unknown command: ${command}. Run alphatensor-ts --help`);
   const options = Object.fromEntries(
     allowed[command].map((k) => [
       k,
