@@ -58,13 +58,17 @@
     "reference": "npm run build && node reference/catalog.mjs",
     "prepack": "npm run build",
     "format": "prettier --write src test examples reference/*.mjs package.json tsconfig*.json",
-    "reference:package": "node reference/package.mjs"
+    "reference:package": "node reference/package.mjs",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "dependencies": {
     "pytorch-typescript": ">=0.2.0"
   },
   "devDependencies": {
     "@types/node": ">=20",
+    "oxlint": ">=1.95.0",
     "prettier": ">=3",
     "typescript": ">=5.9"
   }
