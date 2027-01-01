@@ -175,3 +175,5 @@ export function augmentedPolicy(evaluate: Evaluator): Evaluator {
     };
   };
 }
+
+export type { Operation as BasisOperation };

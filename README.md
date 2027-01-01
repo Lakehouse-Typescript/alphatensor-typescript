@@ -2,7 +2,7 @@
 
 Search for matrix multiplication algorithms and check the result exactly, starting with a 2×2 example that uses seven multiplications. This independent TypeScript implementation of [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) combines a trainable transformer, Monte Carlo tree search and an exact verifier.
 
-Node.js 20+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/alphatensor-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-it-locally"></a>
 
@@ -48,3 +48,15 @@ After `npm run build`, use `node dist/cli.js --help` for options or `node dist/c
 Run `node dist/cli.js list --field f2` to see the available binary-field algorithms. Compare the product count for each matrix shape with the counts in the discovery example.
 
 [Training example](examples/train.mjs) · [TypeScript usage](examples/usage.ts) · [Verification guide](reference/README.md)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `alphatensor-ts` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/alphatensor-ts" --version
+```
