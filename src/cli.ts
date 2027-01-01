@@ -37,7 +37,7 @@ Use - for a JSON input on stdin. Results are JSON. Exit 1 means a failed
 verification or unfinished search. Exit 2 means an input or runtime error.
 
   -h, --help  Show this help
-  --version   Print the package version
+  --version   Print the installed version
 
 Example:
   alphatensor-ts list --field f2`;

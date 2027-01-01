@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
 Run the commands from the source checkout with Node.js 20+ after `npm ci` and `npm run build`. The Python comparisons use Python 3.10+ and NumPy. The application and its training loop run entirely in TypeScript.
 
 | Command | What it checks |

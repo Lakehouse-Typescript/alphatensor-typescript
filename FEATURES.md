@@ -1,6 +1,6 @@
 # AlphaTensor features
 
-[Quick start](README.md) · [Algorithm guide](GUIDE.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
 
 ## Find a multiplication algorithm
 

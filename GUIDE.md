@@ -1,6 +1,8 @@
 # Matrix multiplication algorithms and training
 
-[Quick start](README.md) · [Block algorithms](#reuse-a-block-algorithm) · [Training](#train-a-policy) · [Catalog](#use-the-published-catalog) · [CLI](#command-line)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI quick reference](README.md#command-line) · [Features](FEATURES.md)
+
+[Block algorithms](#reuse-a-block-algorithm) · [Training](#train-a-policy) · [Catalog](#use-the-published-catalog) · [CLI](#command-line)
 
 ## Search results
 
