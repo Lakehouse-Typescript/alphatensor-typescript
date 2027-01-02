@@ -1,4 +1,4 @@
-# AlphaTensor TypeScript
+# AlphaTensor TypeScript - Find and verify matrix multiplication algorithms
 
 Search for matrix multiplication algorithms and check the result exactly, starting with a 2×2 example that uses seven multiplications. This independent TypeScript implementation of [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) combines a trainable transformer, Monte Carlo tree search and an exact verifier.
 
